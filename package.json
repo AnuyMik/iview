@@ -4,6 +4,18 @@
   "description": "A synchronized multi-selection viewer for large images, including PPM/PNM and BMP.",
   "version": "0.4.3",
   "publisher": "kim0woo",
+  "author": {
+    "name": "kim0woo",
+    "url": "https://github.com/AnuyMik"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AnuyMik/iview.git"
+  },
+  "homepage": "https://github.com/AnuyMik/iview#readme",
+  "bugs": {
+    "url": "https://github.com/AnuyMik/iview/issues"
+  },
   "icon": "assets/icon.png",
   "preview": true,
   "pricing": "Free",
@@ -112,7 +124,7 @@
   "scripts": {
     "check": "node --check src/extension.js && node --check src/selection.js && node --check media/viewer.js && node --check media/decoder.js && node --check media/geometry.js",
     "test": "node --test test/*.test.js",
-    "package": "vsce package --no-dependencies --allow-missing-repository"
+    "package": "vsce package --no-dependencies"
   },
   "devDependencies": {
     "@vscode/vsce": "^3.9.2"

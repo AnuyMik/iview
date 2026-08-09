@@ -2,6 +2,14 @@
 
 iView는 사용자가 명시적으로 선택한 여러 대형 이미지를 VS Code 안에서 동시에 비교하는 읽기 전용 이미지 뷰어입니다. 브라우저가 직접 지원하지 않는 PPM/PNM 계열과 BMP도 별도 디코더로 표시합니다.
 
+## 설치
+
+[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=kim0woo.iview)에서 설치하거나 VS Code 명령줄을 사용합니다.
+
+```bash
+code --install-extension kim0woo.iview
+```
+
 ## 주요 기능
 
 - Explorer 또는 파일 선택창에서 고른 이미지만 동시에 표시
