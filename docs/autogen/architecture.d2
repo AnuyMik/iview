@@ -1,0 +1,36 @@
+direction: right
+
+user: "User / VS Code Explorer"
+
+host: "VS Code Extension Host" {
+  command: "iview.open / iview.reload"
+  selection: "selection.js\nfilter + deduplicate"
+  provider: "ImagePreviewProvider\ncustom editor + sessions"
+}
+
+webview: "iView Webview" {
+  ui: "comparison grid\nshared view state"
+  geometry: "geometry.js\ncoordinates + grid math"
+  native: "Chromium decoder\nPNG/JPEG/GIF/WebP/AVIF/ICO"
+  worker: "Blob Web Worker" {
+    decoder: "decoder.js\nPNM/BMP → full RGBA"
+  }
+  canvas: "image canvases\nRGB sampling"
+  grid: "screen-space grid canvases"
+}
+
+files: "Explicitly selected files only"
+
+user -> host.command: "multi-selection / file dialog"
+host.command -> host.selection
+host.selection -> host.provider: "ordered URIs"
+host.provider -> webview.ui: "initialize entries"
+host.provider -> webview.ui: "reload active panel"
+files -> webview.native: "resource URI"
+files -> webview.worker: "fetch + transferable buffer"
+webview.worker.decoder -> webview.canvas: "transferable RGBA"
+webview.native -> webview.canvas: "1×1 RGB sampling"
+webview.geometry -> webview.ui: "shared center + zoom"
+webview.geometry -> webview.grid: "visible line positions"
+webview.canvas -> user: "full-resolution comparison + RGB"
+webview.grid -> user: "aligned grid at every zoom when ON"

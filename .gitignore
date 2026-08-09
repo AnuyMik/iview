@@ -1,0 +1,17 @@
+node_modules/
+*.vsix
+out/
+dist/
+coverage/
+sample/
+.DS_Store
+.agents/
+.codex/
+.omc/
+.omx/
+.rtl-agent-team/
+.zat/
+__pycache__/
+*.py[cod]
+*.tmp
+*.temp

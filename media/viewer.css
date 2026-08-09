@@ -1,0 +1,366 @@
+:root {
+  color-scheme: light dark;
+  --toolbar-height: 44px;
+  --status-height: 48px;
+  --border: color-mix(in srgb, var(--vscode-foreground) 18%, transparent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--vscode-foreground);
+  background: var(--vscode-editor-background);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+}
+
+button {
+  color: inherit;
+  border: 1px solid transparent;
+  background: transparent;
+  font: inherit;
+}
+
+button:hover:not(:disabled) {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+
+button:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+
+button:disabled {
+  opacity: 0.35;
+}
+
+.toolbar {
+  height: var(--toolbar-height);
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) auto minmax(300px, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--vscode-editorWidget-background, var(--vscode-editor-background));
+  user-select: none;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.zoom-controls {
+  justify-content: flex-end;
+}
+
+.icon-button,
+.text-button,
+.zoom-label {
+  min-height: 30px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.icon-button {
+  width: 32px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.text-button,
+.zoom-label {
+  padding: 0 9px;
+}
+
+.zoom-label {
+  min-width: 84px;
+  font-variant-numeric: tabular-nums;
+}
+
+.names-toggle {
+  min-width: 82px;
+}
+
+.grid-toggle {
+  min-width: 78px;
+}
+
+.grid-toggle[aria-pressed="true"] {
+  border-color: var(--vscode-focusBorder);
+  color: var(--vscode-button-foreground);
+  background: var(--vscode-button-background);
+}
+
+.grid-toggle[aria-pressed="true"]:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+.position {
+  min-width: 94px;
+  text-align: center;
+  color: var(--vscode-descriptionForeground);
+  font-variant-numeric: tabular-nums;
+}
+
+.comparison-label {
+  overflow: hidden;
+  padding: 0 10px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.viewport {
+  position: absolute;
+  inset: var(--toolbar-height) 0 var(--status-height);
+  overflow: hidden;
+  outline: none;
+  background: color-mix(in srgb, var(--vscode-editor-background) 90%, black);
+  touch-action: none;
+}
+
+.comparison-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns, 1), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--grid-rows, 1), minmax(0, 1fr));
+}
+
+.image-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  cursor: grab;
+  outline: none;
+  background-color: var(--vscode-editor-background);
+  background-image:
+    linear-gradient(45deg, var(--border) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--border) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--border) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--border) 75%);
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-size: 16px 16px;
+}
+
+.image-panel:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--vscode-focusBorder);
+}
+
+.viewport.dragging .image-panel {
+  cursor: grabbing;
+}
+
+.panel-surface {
+  position: absolute;
+  transform-origin: top left;
+  will-change: transform, left, top;
+  box-shadow: 0 3px 18px rgb(0 0 0 / 35%);
+  image-rendering: pixelated;
+}
+
+.panel-surface > img,
+.panel-surface > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  image-rendering: pixelated;
+  user-select: none;
+}
+
+.pixel-grid {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pixel-grid.visible {
+  display: block;
+}
+
+.panel-overlay {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  max-width: calc(100% - 20px);
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+  color: var(--vscode-editor-foreground);
+  text-shadow:
+    -1px -1px 0 var(--vscode-editor-background),
+    1px -1px 0 var(--vscode-editor-background),
+    -1px 1px 0 var(--vscode-editor-background),
+    1px 1px 0 var(--vscode-editor-background);
+}
+
+.image-name {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 2px 4px;
+  border-radius: 3px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: auto;
+  color: var(--vscode-terminal-ansiGreen, #7ee787);
+  background: color-mix(in srgb, var(--vscode-editor-background) 78%, transparent);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.names-hidden .image-name {
+  display: none;
+}
+
+.image-metadata {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 2px 4px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--vscode-descriptionForeground);
+  background: color-mix(in srgb, var(--vscode-editor-background) 78%, transparent);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-state,
+.loading,
+.empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: var(--vscode-descriptionForeground);
+  text-align: center;
+  pointer-events: none;
+}
+
+.panel-state.error {
+  color: var(--vscode-errorForeground);
+}
+
+.loading,
+.empty {
+  z-index: 5;
+  gap: 12px;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: var(--vscode-progressBar-background);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.statusbar {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--status-height);
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(180px, auto);
+  grid-template-rows: 22px 24px;
+  grid-template-areas:
+    "coordinates status"
+    "pixels pixels";
+  align-items: center;
+  gap: 0 16px;
+  padding: 0 10px 2px;
+  border-top: 1px solid var(--border);
+  color: var(--vscode-descriptionForeground);
+  background: var(--vscode-editorWidget-background, var(--vscode-editor-background));
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.statusbar > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#coordinates {
+  grid-area: coordinates;
+}
+
+#status {
+  grid-area: status;
+  text-align: right;
+}
+
+.pixel-values {
+  grid-area: pixels;
+  display: flex;
+  min-width: 0;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  color: var(--vscode-foreground);
+  scrollbar-width: thin;
+}
+
+.pixel-sample {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.pixel-swatch {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 760px) {
+  .toolbar {
+    grid-template-columns: auto 1fr auto;
+    padding-inline: 4px;
+  }
+
+  .comparison-label,
+  .names-toggle,
+  .grid-toggle,
+  #actualSize {
+    display: none;
+  }
+
+  .position {
+    min-width: 72px;
+  }
+}

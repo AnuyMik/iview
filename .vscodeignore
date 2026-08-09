@@ -1,0 +1,12 @@
+.git/**
+.gitignore
+.github/**
+.agents/**
+.codex/**
+.omc/**
+test/**
+sample/**
+packaging/**
+dist/**
+*.vsix
+node_modules/**

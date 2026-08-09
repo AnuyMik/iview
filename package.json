@@ -1,0 +1,120 @@
+{
+  "name": "iview",
+  "displayName": "iView — Fast Large Image Viewer",
+  "description": "A synchronized multi-selection viewer for large images, including PPM/PNM and BMP.",
+  "version": "0.4.3",
+  "publisher": "kim0woo",
+  "icon": "assets/icon.png",
+  "preview": true,
+  "pricing": "Free",
+  "galleryBanner": {
+    "color": "#07152f",
+    "theme": "dark"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "image",
+    "viewer",
+    "ppm",
+    "pnm",
+    "bmp",
+    "large image"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onCustomEditor:iview.imagePreview",
+    "onCommand:iview.open",
+    "onCommand:iview.reload"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "iview.open",
+        "title": "iView: Compare Selected Images"
+      },
+      {
+        "command": "iview.reload",
+        "title": "iView: Reload Selected Images"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "iview.reload",
+        "key": "r",
+        "when": "activeCustomEditorId == iview.imagePreview"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "iview.imagePreview",
+        "displayName": "iView",
+        "selector": [
+          {
+            "filenamePattern": "*.ppm"
+          },
+          {
+            "filenamePattern": "*.pgm"
+          },
+          {
+            "filenamePattern": "*.pbm"
+          },
+          {
+            "filenamePattern": "*.pnm"
+          },
+          {
+            "filenamePattern": "*.bmp"
+          },
+          {
+            "filenamePattern": "*.dib"
+          },
+          {
+            "filenamePattern": "*.png"
+          },
+          {
+            "filenamePattern": "*.jpg"
+          },
+          {
+            "filenamePattern": "*.jpeg"
+          },
+          {
+            "filenamePattern": "*.gif"
+          },
+          {
+            "filenamePattern": "*.webp"
+          },
+          {
+            "filenamePattern": "*.avif"
+          },
+          {
+            "filenamePattern": "*.ico"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "iview.open",
+          "when": "resourceExtname =~ /\\.(ppm|pgm|pbm|pnm|bmp|dib|png|jpe?g|gif|webp|avif|ico)$/i",
+          "group": "navigation@15"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "check": "node --check src/extension.js && node --check src/selection.js && node --check media/viewer.js && node --check media/decoder.js && node --check media/geometry.js",
+    "test": "node --test test/*.test.js",
+    "package": "vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.2"
+  }
+}
